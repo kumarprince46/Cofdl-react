@@ -1,0 +1,263 @@
+/* ============================================
+   Header — Custom Overrides on Bootstrap
+   ============================================ */
+
+/* The wrapper must not create its own box: a sticky element can only stick
+   inside its parent, so with a box here the navbar would stop sticking after
+   ~30px of scrolling (the height of the top bar). */
+.site-header {
+  display: contents;
+}
+
+/* ── Top Bar ── */
+.top-bar {
+  background-color: var(--secondary);
+  font-size: 0.82rem;
+}
+
+.top-bar-actions {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 8px;
+}
+
+.language-selector,
+.top-bar-link {
+  white-space: nowrap;
+}
+
+.top-bar-text {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.82rem;
+  letter-spacing: 0.3px;
+}
+
+.language-selector {
+  color: var(--text-white);
+  cursor: pointer;
+  font-size: 0.82rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.language-selector:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.top-bar-divider {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.top-bar-link {
+  color: var(--text-white) !important;
+  text-decoration: none;
+  font-size: 0.82rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.top-bar-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-white) !important;
+}
+
+
+/* ── Main Nav ── */
+.main-nav {
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  z-index: 1030;
+}
+
+.main-nav .navbar-brand {
+  padding: 0;
+}
+
+
+/* ── Logo ── */
+.logo-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--secondary);
+  letter-spacing: 1.5px;
+}
+
+.logo-tagline {
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  letter-spacing: 1.2px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+
+/* ── Nav Links ── */
+.main-nav .nav-link {
+  color: var(--text-heading) !important;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 10px 16px !important;
+  transition: color var(--transition-fast);
+}
+
+.main-nav .nav-link:hover,
+.main-nav .nav-link.active {
+  color: var(--primary) !important;
+}
+
+.main-nav .nav-link::after {
+  /* Override Bootstrap caret color */
+  border-top-color: currentColor;
+}
+
+
+/* ── Dropdown Menu ── */
+.dropdown-menu-custom {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 8px 0;
+  min-width: 220px;
+  animation: dropdownFade 0.2s ease;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-menu-custom .dropdown-item {
+  padding: 10px 20px;
+  color: var(--text-body);
+  font-size: 0.88rem;
+  transition: all var(--transition-fast);
+}
+
+.dropdown-menu-custom .dropdown-item:hover,
+.dropdown-menu-custom .dropdown-item:focus {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  padding-left: 24px;
+}
+
+.dropdown-menu-custom .dropdown-divider {
+  border-color: var(--border-light);
+}
+
+
+/* ── Search Button ── */
+.search-btn {
+  color: var(--text-heading);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  line-height: 1;
+}
+
+.search-btn:hover {
+  background-color: var(--bg-light);
+  color: var(--primary);
+}
+
+
+/* ── Quote Button (golden pill) ── */
+.btn-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--primary) !important;
+  color: var(--text-white) !important;
+  border: 2px solid var(--primary) !important;
+  padding: 9px 24px;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+}
+
+.btn-quote:hover {
+  background-color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  color: var(--text-white) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(232, 168, 36, 0.35);
+}
+
+
+/* ── Responsive ── */
+@media (max-width: 991.98px) {
+  .top-bar .d-flex {
+    justify-content: center;
+  }
+}
+
+/* The desktop navbar needs ~1160px (logo + 6 items + search + CTA). Between
+   992px and ~1160px it overflowed and pushed "Request a Quote" off-screen, so
+   the hamburger menu now applies up to 1199px (navbar-expand-xl). */
+@media (max-width: 1199.98px) {
+  .main-nav .navbar-collapse {
+    padding: 16px 0;
+    border-top: 1px solid var(--border-light);
+    margin-top: 8px;
+    /* The navbar is sticky: without a max-height a tall open menu can't be
+       scrolled and its lower items (and the CTA) are cut off on phones. */
+    max-height: calc(100vh - 72px);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .dropdown-menu-custom {
+    border: none;
+    box-shadow: none;
+    background-color: var(--bg-light);
+    border-radius: 0;
+    animation: none;
+  }
+
+  .dropdown-menu-custom .dropdown-item {
+    padding-left: 32px;
+  }
+
+  /* touch: don't let the desktop hover nudge shift the item after a tap */
+  .dropdown-menu-custom .dropdown-item:hover,
+  .dropdown-menu-custom .dropdown-item:focus {
+    padding-left: 32px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .top-bar {
+    font-size: 0.75rem;
+  }
+
+  .top-bar-link,
+  .language-selector {
+    font-size: 0.75rem;
+    padding: 2px 4px;
+  }
+
+  .top-bar-divider {
+    display: none;
+  }
+
+  .logo-name {
+    font-size: 1.25rem;
+  }
+
+  .logo-tagline {
+    font-size: 0.48rem;
+  }
+}

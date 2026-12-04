@@ -1,0 +1,136 @@
+/* ============================================
+   CraneCard
+   Builds on .card-custom, .btn-primary-custom and
+   .btn-secondary-custom from index.css.
+   Every rule is scoped under .crane-card so it
+   always wins over Bootstrap's base styles.
+   ============================================ */
+
+.crane-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ── Image ── */
+.crane-card .crane-card-media {
+  background-color: var(--bg-light);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.crane-card .crane-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Body ── */
+.crane-card .crane-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+}
+
+.crane-card .crane-card-brand {
+  display: block;
+  align-self: flex-start;
+  height: 22px;
+  width: auto;
+  max-width: 100%;
+  margin-bottom: 10px;
+  object-fit: contain;
+}
+
+.crane-card .crane-card-title {
+  margin: 0 0 2px;
+  font-size: 1.1rem;
+  color: var(--text-heading);
+}
+
+.crane-card .crane-card-type {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ── Specs ── */
+.crane-card .crane-card-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.crane-card .crane-card-spec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--text-body);
+}
+
+.crane-card .crane-card-spec-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  color: var(--secondary);
+}
+
+.crane-card .crane-card-spec strong {
+  font-weight: 500;
+  color: var(--text-heading);
+}
+
+/* ── Buttons (index.css buttons, only resized to fit the card) ── */
+.crane-card .crane-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.crane-card .crane-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* ── List view (≥ 768px): image left, details right ── */
+@media (min-width: 768px) {
+  .crane-card.crane-card--list {
+    flex-direction: row;
+  }
+
+  .crane-card--list .crane-card-media {
+    flex: 0 0 280px;
+    aspect-ratio: auto;
+  }
+
+  .crane-card--list .crane-card-body {
+    padding: 20px;
+  }
+
+  .crane-card--list .crane-card-actions {
+    margin-top: 4px;
+  }
+
+  .crane-card--list .crane-btn {
+    flex: 0 0 auto;
+    padding: 8px 22px;
+  }
+}
+
+/* ── Phones / small tablets: ≥ 40px tap targets for the card buttons ── */
+@media (max-width: 767.98px) {
+  .crane-card .crane-btn {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+}

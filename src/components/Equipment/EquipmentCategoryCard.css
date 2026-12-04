@@ -1,0 +1,122 @@
+/* ============================================
+   EquipmentCategoryCard
+   Uses ONLY variables from index.css.
+   ============================================ */
+
+.equip-card {
+    position: relative;
+    /* anchor for the stretched link below */
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+/* ── Image ── */
+.equip-card .equip-card-img {
+    aspect-ratio: 16 / 8.6;
+    overflow: hidden;
+    background: var(--bg-light);
+}
+
+.equip-card .equip-card-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* ── Body ── */
+.equip-card .equip-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 14px 16px 18px;
+}
+
+.equip-card .equip-card-title {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text-heading);
+}
+
+.equip-card .equip-card-text {
+    margin: 0 0 16px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-body);
+}
+
+/* ── "View Models" button (also the stretched link) ── */
+.equip-card .equip-card-btn {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    margin-top: auto;
+    /* keeps buttons level across cards with different text lengths */
+    padding: 9px 18px;
+    border: 1.5px solid var(--secondary);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--secondary);
+    text-decoration: none;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+/* stretches the link's click area over the whole card */
+.equip-card .equip-card-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+}
+
+/* keyboard focus: outline the whole card, not just the button */
+.equip-card .equip-card-btn:focus-visible {
+    outline: none;
+}
+
+.equip-card .equip-card-btn:focus-visible::after {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ── Hover — only on devices that can really hover (no "stuck" hover after a tap) ── */
+@media (hover: hover) {
+    .equip-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--card-shadow-hover);
+    }
+
+    .equip-card:hover .equip-card-img img {
+        transform: scale(1.05);
+    }
+
+    .equip-card:hover .equip-card-btn {
+        background: var(--secondary);
+        color: var(--text-white);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .equip-card,
+    .equip-card .equip-card-img img {
+        transition: none;
+    }
+
+    .equip-card:hover,
+    .equip-card:hover .equip-card-img img {
+        transform: none;
+    }
+}

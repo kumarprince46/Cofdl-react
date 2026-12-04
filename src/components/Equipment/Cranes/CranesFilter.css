@@ -1,0 +1,126 @@
+/* ============================================
+   CranesFilter — "Filter Cranes" sidebar
+   Uses ONLY variables / classes from index.css
+   (section-light, btn-primary-custom, btn-secondary-custom).
+   Every rule is scoped under .crane-filter so it
+   always wins over Bootstrap's base styles.
+   ============================================ */
+
+.crane-filter {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* ── Title ── */
+.crane-filter .crane-filter-title {
+  margin: 0;
+  padding: 18px 20px 14px;
+  font-size: 1.15rem;
+  color: var(--text-heading);
+}
+
+/* ── Groups ── */
+.crane-filter .filter-group {
+  border-top: 1px solid var(--border-light);
+}
+
+.crane-filter .filter-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 20px;
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: left;
+  color: var(--text-heading);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.crane-filter .filter-group-toggle:hover {
+  color: var(--primary);
+}
+
+.crane-filter .filter-group-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+/* ── Options ── */
+.crane-filter .filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0 20px 16px;
+  list-style: none;
+}
+
+.crane-filter .filter-options[hidden] {
+  display: none;
+}
+
+.crane-filter .filter-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-body);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.crane-filter .filter-option:hover {
+  color: var(--text-heading);
+}
+
+.crane-filter .filter-checkbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.crane-filter .filter-count {
+  color: var(--text-muted);
+}
+
+/* ── Buttons (index.css buttons, only resized to fit the sidebar) ── */
+.crane-filter .crane-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.crane-filter .filter-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* ── Touch screens (< 992px): bigger tap targets for the checkboxes / buttons ── */
+@media (max-width: 991.98px) {
+  .crane-filter .filter-option {
+    padding: 4px 0;
+  }
+
+  .crane-filter .filter-checkbox {
+    width: 20px;
+    height: 20px;
+  }
+
+  .crane-filter .filter-btn {
+    padding: 12px 14px;
+  }
+}

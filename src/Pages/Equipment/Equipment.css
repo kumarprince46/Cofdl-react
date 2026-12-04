@@ -1,0 +1,569 @@
+/* ============================================
+   Equipment page  (/equipment)
+   Mobile-first: base styles are for phones, media
+   queries scale up. Uses ONLY variables from index.css.
+   Every rule is scoped under .equipment-page so it
+   always wins over Bootstrap's base styles.
+   ============================================ */
+
+/* ───────────── Hero ───────────── */
+.equipment-page .equip-hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--text-white);
+  background: var(--secondary-dark);
+}
+
+.equipment-page .equip-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+}
+
+/* phones: one flat tint so the text is always readable */
+.equipment-page .equip-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 30, 61, 0.86);
+}
+
+.equipment-page .equip-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+
+/* Breadcrumb (custom — Bootstrap's .breadcrumb is not used) */
+.equipment-page .equip-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.equipment-page .equip-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.equipment-page .equip-breadcrumb a {
+  color: var(--text-white);
+  opacity: 0.85;
+  text-decoration: none;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.equipment-page .equip-breadcrumb a:hover {
+  color: var(--primary);
+  opacity: 1;
+}
+
+.equipment-page .equip-breadcrumb [aria-current='page'] {
+  font-weight: 600;
+}
+
+.equipment-page .equip-crumb-sep {
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+.equipment-page .equip-title {
+  margin: 0 0 12px;
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+  color: var(--text-white);
+}
+
+.equipment-page .equip-hero-text {
+  max-width: 540px;
+  margin: 0 0 24px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ── Search ── */
+.equipment-page .equip-search {
+  display: flex;
+  align-items: stretch;
+  max-width: 520px;
+  overflow: hidden;
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.equipment-page .equip-search:focus-within {
+  box-shadow: 0 0 0 3px rgba(232, 168, 36, 0.7), 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.equipment-page .equip-search-icon {
+  align-self: center;
+  flex-shrink: 0;
+  margin-left: 14px;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+.equipment-page .equip-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 16px; /* 16px stops iOS Safari zooming the page on focus */
+  color: var(--text-heading);
+  text-overflow: ellipsis;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.equipment-page .equip-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.equipment-page .equip-search-btn {
+  flex-shrink: 0;
+  padding: 0 20px;
+  border: 0;
+  background: var(--primary);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.equipment-page .equip-search-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* magnifier inside the button: phones only (see the < 576px block) */
+.equipment-page .equip-search-btn-icon {
+  display: none;
+  font-size: 1.3rem;
+}
+
+/* ───────────── Feature strip ───────────── */
+.equipment-page .equip-features {
+  background: var(--bg-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* phones: one per row */
+.equipment-page .equip-features-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0 auto;
+  padding: 4px 12px;
+  list-style: none;
+}
+
+.equipment-page .equip-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 4px;
+}
+
+.equipment-page .equip-feature + .equip-feature {
+  border-top: 1px solid var(--border-light);
+}
+
+.equipment-page .equip-feature-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 2.2rem;
+  color: var(--secondary);
+}
+
+.equipment-page .equip-feature-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-heading);
+}
+
+.equipment-page .equip-feature-text {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--text-body);
+}
+
+/* ───────────── Categories ───────────── */
+.equipment-page .equip-categories {
+  padding: 44px 0 28px;
+  background: var(--bg-white);
+}
+
+.equipment-page .equip-section-title {
+  position: relative;
+  margin: 0 0 32px;
+  padding-bottom: 16px;
+  text-align: center;
+  font-size: clamp(1.55rem, 5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-heading);
+}
+
+/* gold underline accent */
+.equipment-page .equip-section-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 72px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--primary);
+  transform: translateX(-50%);
+}
+
+/* Flex (not grid) so an incomplete last row is centred automatically,
+   whatever the number of cards. */
+.equipment-page .equip-grid {
+  --equip-gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--equip-gap);
+}
+
+.equipment-page .equip-grid > * {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+/* ───────────── Compare banner ───────────── */
+.equipment-page .equip-compare-section {
+  padding: 8px 0 44px;
+  background: var(--bg-white);
+}
+
+/* phones: stacked, photo only as a faint backdrop */
+.equipment-page .equip-compare {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  overflow: hidden;
+  padding: 22px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, var(--secondary-dark) 0%, var(--secondary) 100%);
+  color: var(--text-white);
+}
+
+.equipment-page .equip-compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.equipment-page .equip-compare-body,
+.equipment-page .equip-compare-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.equipment-page .equip-compare-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.equipment-page .equip-compare-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 2.4rem;
+  color: var(--primary);
+}
+
+.equipment-page .equip-compare-title {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-white);
+}
+
+.equipment-page .equip-compare-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.equipment-page .equip-compare-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-heading);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--transition-fast);
+}
+
+.equipment-page .equip-compare-btn:hover {
+  background: var(--primary-hover);
+  color: var(--text-heading);
+}
+
+.equipment-page .equip-compare-btn:focus-visible {
+  outline: 3px solid var(--text-white);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   ≥ 576px — large phones / small tablets
+   ============================================ */
+@media (min-width: 576px) {
+  /* feature strip: 2 × 2 */
+  .equipment-page .equip-features-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .equipment-page .equip-feature + .equip-feature {
+    border-top: 0;
+  }
+
+  .equipment-page .equip-feature:nth-child(even) {
+    padding-left: 24px;
+    border-left: 1px solid var(--border-light);
+  }
+
+  .equipment-page .equip-feature:nth-child(n + 3) {
+    border-top: 1px solid var(--border-light);
+  }
+
+  /* two cards per row */
+  .equipment-page .equip-grid > * {
+    flex-basis: calc((100% - var(--equip-gap)) / 2);
+    max-width: calc((100% - var(--equip-gap)) / 2);
+  }
+
+  .equipment-page .equip-compare-btn {
+    width: auto;
+  }
+}
+
+/* ============================================
+   ≥ 768px — tablets: fade the photo, add the gradient
+   ============================================ */
+@media (min-width: 768px) {
+  .equipment-page .equip-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(15, 30, 61, 0.96) 0%,
+      rgba(15, 30, 61, 0.85) 40%,
+      rgba(15, 30, 61, 0.25) 70%,
+      rgba(15, 30, 61, 0) 100%
+    );
+  }
+
+  .equipment-page .equip-hero-inner {
+    padding-top: 24px;
+    padding-bottom: 44px;
+  }
+
+  .equipment-page .equip-hero-text {
+    font-size: 1.15rem;
+  }
+
+  .equipment-page .equip-categories {
+    padding: 56px 0 36px;
+  }
+}
+
+/* ============================================
+   ≥ 992px — desktop
+   ============================================ */
+@media (min-width: 992px) {
+  /* three cards per row (the last two are centred) */
+  .equipment-page .equip-grid > * {
+    flex-basis: calc((100% - 2 * var(--equip-gap)) / 3);
+    max-width: calc((100% - 2 * var(--equip-gap)) / 3);
+  }
+
+  /* compare banner: row layout, photo cut on a diagonal at the right */
+  .equipment-page .equip-compare {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 112px;
+    padding: 18px 30px;
+  }
+
+  .equipment-page .equip-compare-img {
+    inset: 0 0 0 auto;
+    width: 54%;
+    opacity: 1;
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .equipment-page .equip-compare-body {
+    align-items: center;
+    max-width: 50%;
+  }
+
+  .equipment-page .equip-compare-icon {
+    font-size: 3.4rem;
+  }
+
+  .equipment-page .equip-compare-title {
+    font-size: 1.9rem;
+  }
+
+  .equipment-page .equip-compare-text {
+    font-size: 1rem;
+  }
+}
+
+/* ============================================
+   ≥ 1200px — five cards across, as in the design
+   ============================================ */
+@media (min-width: 1200px) {
+  /* feature strip: 4 across with dividers (needs ~1140px, otherwise the text wraps unevenly) */
+  .equipment-page .equip-features-list {
+    grid-template-columns: repeat(4, 1fr);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* compact spacing: the container is only 1140px here, and "Wide Equipment Range"
+     must still fit on one line */
+  .equipment-page .equip-feature {
+    gap: 12px;
+    padding: 22px 18px;
+  }
+
+  .equipment-page .equip-feature:nth-child(even) {
+    padding-left: 18px;
+  }
+
+  .equipment-page .equip-feature + .equip-feature {
+    border-top: 0;
+    border-left: 1px solid var(--border-light);
+  }
+
+  .equipment-page .equip-feature-icon {
+    font-size: 2.3rem;
+  }
+
+  .equipment-page .equip-grid {
+    --equip-gap: 16px;
+  }
+
+  .equipment-page .equip-grid > * {
+    flex-basis: calc((100% - 4 * var(--equip-gap)) / 5);
+    max-width: calc((100% - 4 * var(--equip-gap)) / 5);
+  }
+}
+
+/* ============================================
+   < 576px — phones: icon-only Search button so the
+   placeholder text isn't cut off
+   ============================================ */
+@media (max-width: 575.98px) {
+  /* the button carries the magnifier now */
+  .equipment-page .equip-search-icon {
+    display: none;
+  }
+
+  .equipment-page .equip-search-input {
+    padding-left: 16px;
+  }
+
+  .equipment-page .equip-search-input::placeholder {
+    font-size: 0.875rem;
+  }
+
+  .equipment-page .equip-search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+  }
+
+  /* hide the word "Search" visually but keep it for screen readers */
+  .equipment-page .equip-search-btn-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .equipment-page .equip-search-btn-icon {
+    display: block;
+  }
+}
+
+/* small Android phones (≤ 379px): a touch smaller so the placeholder still fits */
+@media (max-width: 379.98px) {
+  .equipment-page .equip-search-input {
+    padding-left: 14px;
+    padding-right: 6px;
+  }
+
+  .equipment-page .equip-search-input::placeholder {
+    font-size: 0.8125rem;
+  }
+}
+
+/* 320px-class phones */
+@media (max-width: 339.98px) {
+  .equipment-page .equip-search-input::placeholder {
+    font-size: 0.75rem;
+  }
+}
+
+/* ============================================
+   ≥ 1400px — wide desktop: the container grows to 1320px,
+   so the feature strip can use its roomier spacing
+   ============================================ */
+@media (min-width: 1400px) {
+  .equipment-page .equip-feature {
+    gap: 14px;
+    padding: 22px 20px;
+  }
+
+  .equipment-page .equip-feature:nth-child(even) {
+    padding-left: 20px;
+  }
+
+  .equipment-page .equip-feature-icon {
+    font-size: 2.6rem;
+  }
+}

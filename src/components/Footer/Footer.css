@@ -1,0 +1,195 @@
+/* ============================================
+   Footer
+   Uses ONLY variables / classes from index.css
+   (section-dark, section-padding-sm, btn-primary-custom).
+   Every rule is scoped under .site-footer so it
+   always wins over Bootstrap's base styles.
+   ============================================ */
+
+/* ── Brand ── */
+.site-footer .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.site-footer .footer-logo {
+    display: block;
+    height: 56px;
+    width: auto;
+    max-width: 100%;
+}
+
+.site-footer .footer-brand-text {
+    margin: 0;
+    max-width: 320px;
+    font-size: 0.9rem;
+    color: var(--text-white);
+    opacity: 0.85;
+}
+
+/* ── Headings & link lists ── */
+.site-footer .footer-heading {
+    margin: 0 0 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-white);
+}
+
+.site-footer .footer-links,
+.site-footer .footer-legal {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-footer .footer-links li+li {
+    margin-top: 8px;
+}
+
+.site-footer .footer-link {
+    font-size: 0.9rem;
+    color: var(--text-white);
+    opacity: 0.85;
+    transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.site-footer .footer-link:hover {
+    color: var(--primary);
+    opacity: 1;
+}
+
+/* ── Subscribe ── */
+.site-footer .footer-subscribe {
+    display: flex;
+    align-items: stretch;
+}
+
+.site-footer .footer-input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    color: var(--text-heading);
+    background-color: var(--bg-white);
+    border: 1px solid var(--bg-white);
+    border-right: 0;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.site-footer .footer-input::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.site-footer .footer-input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+/* reuses .btn-primary-custom from index.css, only reshaped to attach to the input */
+.site-footer .footer-subscribe-btn {
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 44px;
+    padding: 0;
+    font-size: 1.2rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.site-footer .footer-subscribe-btn:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.site-footer .footer-status {
+    margin: 10px 0 0;
+    font-size: 0.85rem;
+    color: var(--primary);
+}
+
+/* ── Bottom bar ── */
+.site-footer .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-dark);
+}
+
+.site-footer .footer-copy {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-white);
+    opacity: 0.85;
+}
+
+.site-footer .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.site-footer .footer-legal li {
+    padding: 0 16px;
+    border-left: 1px solid var(--border-dark);
+}
+
+.site-footer .footer-legal li:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.site-footer .footer-legal li:last-child {
+    padding-right: 0;
+}
+
+.site-footer .footer-legal .footer-link {
+    font-size: 0.85rem;
+}
+
+/* ── ≥ 1400px: logo and text side by side with a divider ── */
+@media (min-width: 1400px) {
+    .site-footer .footer-brand {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .site-footer .footer-brand-text {
+        padding-left: 24px;
+        border-left: 1px solid var(--border-dark);
+    }
+}
+
+/* ── ≤ 767px: 16px input text so iOS Safari doesn't zoom the page on focus ── */
+@media (max-width: 767.98px) {
+    .site-footer .footer-input {
+        font-size: 16px;
+    }
+}
+
+/* ── ≤ 575px: stack the bottom bar, drop the legal dividers (they look
+      broken when the links wrap onto a second line) ── */
+@media (max-width: 575.98px) {
+    .site-footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 32px;
+    }
+
+    .site-footer .footer-legal {
+        gap: 8px 20px;
+    }
+
+    .site-footer .footer-legal li {
+        padding: 0;
+        border-left: 0;
+    }
+}
