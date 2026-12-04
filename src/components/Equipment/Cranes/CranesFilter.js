@@ -1,9 +1,12 @@
 import React, { useState } from "react";
 import { FiChevronUp, FiChevronDown, FiFilter, FiRotateCcw } from "react-icons/fi";
-import { CRANE_FILTER, CRANE_FILTER_GROUPS } from "../../../constants";
+import { CRANE_FILTER } from "../../../constants";
 import "./CranesFilter.css";
 
-const CranesFilter = ({ groups = CRANE_FILTER_GROUPS, onApply }) => {
+// `groups`: [{ id, title, defaultOpen, options: [{ value, label, count? }] }]
+// The API filters by one value per group, so ticking an option replaces the
+// previous one in that group (tick it again to clear).
+const CranesFilter = ({ groups = [], onApply }) => {
   // which groups are expanded
   const [openGroups, setOpenGroups] = useState(() =>
     Object.fromEntries(groups.map((g) => [g.id, Boolean(g.defaultOpen)]))
@@ -16,10 +19,7 @@ const CranesFilter = ({ groups = CRANE_FILTER_GROUPS, onApply }) => {
 
   const toggleOption = (groupId, value) =>
     setSelected((prev) => {
-      const current = prev[groupId] || [];
-      const next = current.includes(value)
-        ? current.filter((v) => v !== value)
-        : [...current, value];
+      const next = (prev[groupId] || []).includes(value) ? [] : [value];
       return { ...prev, [groupId]: next };
     });
 
@@ -67,7 +67,8 @@ const CranesFilter = ({ groups = CRANE_FILTER_GROUPS, onApply }) => {
                         onChange={() => toggleOption(group.id, opt.value)}
                       />
                       <span>
-                        {opt.label} <span className="filter-count">({opt.count})</span>
+                        {opt.label}
+                        {opt.count !== undefined && <span className="filter-count"> ({opt.count})</span>}
                       </span>
                     </label>
                   </li>

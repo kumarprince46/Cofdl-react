@@ -60,6 +60,7 @@ export const ROUTES = {
   equipmentMedical: "/equipment/medical",
   equipmentIndustrial: "/equipment/industrial",
   equipmentCompare: "/equipment/compare",
+  equipmentAll: "/equipment/all",
 
   // Industries
   industries: "/industries",
@@ -118,7 +119,12 @@ export const HEADER = {
   topBarLinks: [
     { label: "Partner with Us", to: ROUTES.partner },
     { label: "List Your Company", to: ROUTES.listCompany },
+  ],
+  loginLabel: "Login",
+  loginMenu: [
     { label: "Customer Login", to: ROUTES.customerLogin },
+    { label: "Admin Login", to: "/admin/login" },
+    { label: "Super Admin Login", to: "/admin/login?role=super" },
   ],
   cta: { label: "Request a Quote", to: ROUTES.requestQuote },
   searchLabel: "Search",

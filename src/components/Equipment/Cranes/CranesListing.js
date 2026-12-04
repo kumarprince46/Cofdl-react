@@ -1,41 +1,68 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { FiSearch, FiChevronDown, FiGrid, FiList } from "react-icons/fi";
 import CraneCard from "./CranesCard";
-import { CRANE_LISTING, CRANE_SORT_OPTIONS, DEMO_CRANES } from "../../../constants";
-import './CranesListing.css'
+import { CRANE_LISTING } from "../../../constants";
+import { publicApi } from "api/endpoints";
+import useAsync from "hooks/useAsync";
+import Pagination from "component/common/Pagination";
+import { Spinner, ErrorState } from "component/common/Spinner";
+import "./CranesListing.css";
 
+const PAGE_SIZE = 12;
+const SORTS = {
+  newest: { label: "Newest", sortBy: "createdAt", sortType: "desc" },
+  name: { label: "Name (A–Z)", sortBy: "name", sortType: "asc" },
+};
 
-const CranesListing = ({ cranes = DEMO_CRANES, totalResults = CRANE_LISTING.totalResults }) => {
-  const [query, setQuery] = useState("");
-  const [appliedQuery, setAppliedQuery] = useState("");
-  const [sort, setSort] = useState("relevance");
+// Equipment from GET /v1/public/equipment.
+//   category: category slug ("cranes"); omit for everything
+//   filters:  { manufacturer, condition } from the filter sidebar
+//   noun:     plural word for the count line ("Cranes")
+const CranesListing = ({ category, filters = {}, noun = "Cranes" }) => {
+  const [sp] = useSearchParams();
+  const initialKeyword = sp.get("keyword") || "";
+  const [query, setQuery] = useState(initialKeyword);
+  const [appliedQuery, setAppliedQuery] = useState(initialKeyword);
+  const [sort, setSort] = useState("newest");
   const [view, setView] = useState("grid"); // "grid" | "list"
+  const [page, setPage] = useState(1);
+
+  // Follow the address bar when a search sends us here.
+  useEffect(() => {
+    setQuery(initialKeyword);
+    setAppliedQuery(initialKeyword);
+  }, [initialKeyword]);
+
+  // Any change to what is being asked for starts again from page 1.
+  useEffect(() => setPage(1), [category, appliedQuery, sort, filters.manufacturer, filters.condition]);
+
+  const { data, loading, error, reload } = useAsync(
+    () =>
+      publicApi.equipment({
+        category,
+        keyword: appliedQuery.trim() || undefined,
+        manufacturer: filters.manufacturer || undefined,
+        condition: filters.condition || undefined,
+        sortBy: SORTS[sort].sortBy,
+        sortType: SORTS[sort].sortType,
+        page,
+        pageSize: PAGE_SIZE,
+      }),
+    [category, appliedQuery, sort, page, filters.manufacturer, filters.condition]
+  );
+
+  const items = data?.docs || [];
+  const totalDocs = data?.totalDocs || 0;
+  const from = items.length ? (page - 1) * PAGE_SIZE + 1 : 0;
 
   const handleSearch = (e) => {
     e.preventDefault();
     setAppliedQuery(query);
   };
 
-  // Demo filtering/sorting on the client — replace with your API call if needed
-  const visible = useMemo(() => {
-    const q = appliedQuery.trim().toLowerCase();
-    const list = cranes.filter(
-      (c) =>
-        !q ||
-        [c.brand, c.name, c.type, ...c.specs.map((s) => s.value)]
-          .join(" ")
-          .toLowerCase()
-          .includes(q)
-    );
-    if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
-    if (sort === "capacity") list.sort((a, b) => b.capacityTon - a.capacityTon);
-    return list;
-  }, [cranes, appliedQuery, sort]);
-
-  const total = appliedQuery.trim() ? visible.length : Math.max(totalResults, visible.length);
-
   return (
-    <section className="cranes-listing" aria-label={CRANE_LISTING.ariaLabel}>
+    <section className="cranes-listing" aria-label={`${noun} results`}>
       {/* ── Search box ── */}
       <form className="listing-search" onSubmit={handleSearch} role="search">
         <span className="listing-search-icon" aria-hidden="true">
@@ -44,8 +71,8 @@ const CranesListing = ({ cranes = DEMO_CRANES, totalResults = CRANE_LISTING.tota
         <input
           type="search"
           className="listing-search-input"
-          placeholder={CRANE_LISTING.searchPlaceholder}
-          aria-label={CRANE_LISTING.searchLabel}
+          placeholder={`Search ${noun.toLowerCase()} by model, manufacturer or type...`}
+          aria-label={`Search ${noun.toLowerCase()}`}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -57,7 +84,9 @@ const CranesListing = ({ cranes = DEMO_CRANES, totalResults = CRANE_LISTING.tota
       {/* ── Toolbar: count, sort, view toggle ── */}
       <div className="listing-toolbar">
         <p className="listing-count" aria-live="polite">
-          {CRANE_LISTING.countText(visible.length, total)}
+          {loading
+            ? "Loading…"
+            : `Showing ${from ? `${from} – ${from + items.length - 1}` : 0} of ${totalDocs} ${noun}`}
         </p>
 
         <div className="listing-controls">
@@ -72,8 +101,8 @@ const CranesListing = ({ cranes = DEMO_CRANES, totalResults = CRANE_LISTING.tota
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
               >
-                {CRANE_SORT_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
+                {Object.entries(SORTS).map(([value, opt]) => (
+                  <option key={value} value={value}>
                     {opt.label}
                   </option>
                 ))}
@@ -106,19 +135,32 @@ const CranesListing = ({ cranes = DEMO_CRANES, totalResults = CRANE_LISTING.tota
       </div>
 
       {/* ── Cards ── */}
-      {visible.length ? (
-        <div className="row g-4">
-          {visible.map((crane) => (
-            <div
-              key={crane.id}
-              className={`crane-col col-12 ${
-                view === "grid" ? "col-md-6 col-xxl-4" : ""
-              }`}
-            >
-              <CraneCard crane={crane} view={view} />
-            </div>
-          ))}
-        </div>
+      {error ? (
+        <ErrorState message={error} onRetry={reload} />
+      ) : loading && !items.length ? (
+        <Spinner />
+      ) : items.length ? (
+        <>
+          <div className="row g-4">
+            {items.map((item) => (
+              <div
+                key={item._id}
+                className={`crane-col col-12 ${view === "grid" ? "col-md-6 col-xxl-4" : ""}`}
+              >
+                <CraneCard item={item} view={view} />
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 border rounded">
+            <Pagination
+              page={page}
+              totalPages={data.totalPages}
+              totalDocs={totalDocs}
+              pageSize={PAGE_SIZE}
+              onChange={setPage}
+            />
+          </div>
+        </>
       ) : (
         <div className="listing-empty">
           <p>{CRANE_LISTING.emptyMessage}</p>

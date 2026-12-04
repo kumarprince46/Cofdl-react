@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FiChevronRight, FiSearch, FiArrowRight } from 'react-icons/fi';
-import { EQUIPMENT_PAGE } from '../../constants';
+import { EQUIPMENT_PAGE, ROUTES } from '../../constants';
 import EquipmentCategoryCard from '../../components/Equipment/EquipmentCategoryCard';
 import './Equipment.css';
 
@@ -27,12 +27,14 @@ const Equipment = ({ onSearch }) => {
     compare,
   } = EQUIPMENT_PAGE;
 
+  const navigate = useNavigate();
   const [query, setQuery] = useState('');
 
   const handleSearch = (e) => {
     e.preventDefault();
-    // TODO: navigate to the results page / filter the listing with this value
-    onSearch?.(query.trim());
+    const q = query.trim();
+    onSearch?.(q);
+    navigate(q ? `${ROUTES.equipmentAll}?keyword=${encodeURIComponent(q)}` : ROUTES.equipmentAll);
   };
 
   return (

@@ -13,6 +13,22 @@
 .top-bar {
   background-color: var(--secondary);
   font-size: 0.82rem;
+  /* Sits above the sticky navbar (z-index 1030) so the Login dropdown opens
+     over it instead of behind it. */
+  position: relative;
+  z-index: 1035;
+}
+
+/* Login dropdown in the top bar */
+.top-bar .dropdown-toggle {
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.top-bar .dropdown-menu-custom {
+  min-width: 190px;
+  margin-top: 6px;
+  z-index: 1040;
 }
 
 .top-bar-actions {
@@ -219,7 +235,7 @@
     overscroll-behavior: contain;
   }
 
-  .dropdown-menu-custom {
+  .main-nav .dropdown-menu-custom {
     border: none;
     box-shadow: none;
     background-color: var(--bg-light);
@@ -227,13 +243,13 @@
     animation: none;
   }
 
-  .dropdown-menu-custom .dropdown-item {
+  .main-nav .dropdown-menu-custom .dropdown-item {
     padding-left: 32px;
   }
 
   /* touch: don't let the desktop hover nudge shift the item after a tap */
-  .dropdown-menu-custom .dropdown-item:hover,
-  .dropdown-menu-custom .dropdown-item:focus {
+  .main-nav .dropdown-menu-custom .dropdown-item:hover,
+  .main-nav .dropdown-menu-custom .dropdown-item:focus {
     padding-left: 32px;
   }
 }

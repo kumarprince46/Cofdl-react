@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from 'context/AuthContext'
 import { getErrorMessage } from 'api/apiClient'
 import { Field } from 'component/common/Field'
@@ -12,7 +12,10 @@ const COPY = {
 }
 
 const LoginPage = ({ audience }) => {
-  const copy = COPY[audience]
+  const [sp] = useSearchParams()
+  const copy = audience === 'admin' && sp.get('role') === 'super'
+    ? { ...COPY.admin, title: 'Super Admin sign in', subtitle: 'Full access to staff, customers, catalogue and quotes.' }
+    : COPY[audience]
   const auth = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

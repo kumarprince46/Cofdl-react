@@ -1,12 +1,6 @@
-import React from 'react';
-import { PAGE_TITLES } from '../../constants';
+import React from 'react'
+import ManufacturerGrid from './ManufacturerGrid'
 
-const ManufacturerDirectory = () => {
-  return (
-    <main>
-      <h1>{PAGE_TITLES.manufacturerDirectory}</h1>
-    </main>
-  );
-};
+const ManufacturerDirectory = () => <ManufacturerGrid title="Manufacturer Directory" intro="An A to Z directory of manufacturers." grouped />
 
-export default ManufacturerDirectory;
+export default ManufacturerDirectory

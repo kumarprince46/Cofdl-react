@@ -1,11 +1,18 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { FiChevronRight, FiSliders } from "react-icons/fi";
 import { CRANES_PAGE } from "../../constants";
 import './Cranes.css'
 import CranesListing from "../../components/Equipment/Cranes/CranesListing";
 import CranesFilter from "../../components/Equipment/Cranes/CranesFilter";
+import { publicApi } from "api/endpoints";
+import useAsync from "hooks/useAsync";
+import { CONDITION_OPTIONS } from "utils/catalog";
 
+// Equipment listing for one category (default: cranes). The other category pages
+// reuse it with their own title / category slug; category={null} lists everything.
 const Cranes = ({
+    category = "cranes",
+    noun = "Cranes",
     title = CRANES_PAGE.title,
     description = CRANES_PAGE.description,
     icon = CRANES_PAGE.icon,
@@ -18,11 +25,25 @@ const Cranes = ({
     // results aren't pushed far below the fold. (Always visible on desktop.)
     const [filtersOpen, setFiltersOpen] = useState(false);
 
-    // Receives the ticked filter values from the sidebar,
-    // e.g. { type: ["mobile"], capacity: ["50-100"] }
+    const [filters, setFilters] = useState({});
+    const { data: manufacturers } = useAsync(() => publicApi.manufacturers(), []);
+    const groups = useMemo(
+        () => [
+            {
+                id: "manufacturer",
+                title: "Manufacturer",
+                defaultOpen: true,
+                options: (manufacturers || []).map((m) => ({ value: m.slug, label: m.name })),
+            },
+            { id: "condition", title: "Condition", defaultOpen: true, options: CONDITION_OPTIONS },
+        ],
+        [manufacturers]
+    );
+
+    // Receives the ticked filter values from the sidebar, e.g.
+    // { manufacturer: ["liebherr"], condition: ["new"] }
     const handleApplyFilters = (selected) => {
-        console.log(selected);
-        // TODO: use these values to fetch / filter the cranes
+        setFilters({ manufacturer: selected.manufacturer?.[0], condition: selected.condition?.[0] });
         setFiltersOpen(false); // show the results again on small screens
     };
 
@@ -109,12 +130,12 @@ const Cranes = ({
                                 id="crane-filter-panel"
                                 className={`crane-filter-panel${filtersOpen ? " is-open" : ""}`}
                             >
-                                <CranesFilter onApply={handleApplyFilters} />
+                                <CranesFilter groups={groups} onApply={handleApplyFilters} />
                             </div>
                         </div>
 
                         <div className="col-lg-8 col-xl-9">
-                            <CranesListing />
+                            <CranesListing category={category || undefined} filters={filters} noun={noun} />
                         </div>
                     </div>
                 </div>

@@ -38,6 +38,22 @@ const Header = () => {
                   <Link to={link.to} className="top-bar-link">{link.label}</Link>
                 </React.Fragment>
               ))}
+              <span className="top-bar-divider">|</span>
+              <div className="dropdown">
+                <button
+                  type="button"
+                  className="top-bar-link dropdown-toggle border-0 bg-transparent"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  {HEADER.loginLabel}
+                </button>
+                <ul className="dropdown-menu dropdown-menu-end dropdown-menu-custom">
+                  {HEADER.loginMenu.map((item) => (
+                    <li key={item.label}><Link className="dropdown-item" to={item.to}>{item.label}</Link></li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

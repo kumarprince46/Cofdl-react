@@ -33,6 +33,8 @@ import BuyerGuides from './Pages/Insights/BuyerGuides';
 import About from './Pages/About/About';
 import OurTeam from './Pages/About/OurTeam';
 import ContactUs from './Pages/About/ContactUs';
+import AllEquipment from './Pages/Equipment/AllEquipment';
+import EquipmentDetail from './Pages/Equipment/EquipmentDetail';
 import RequestQuote from './Pages/RequestQuote/RequestQuote';
 
 // Sign-in screens (shared by admin + customer)
@@ -79,6 +81,8 @@ function App() {
             <Route path={ROUTES.equipmentMedical} element={<MedicalEquipment />} />
             <Route path={ROUTES.equipmentIndustrial} element={<IndustrialEquipment />} />
             <Route path={ROUTES.equipmentCompare} element={<CompareEquipment />} />
+            <Route path={ROUTES.equipmentAll} element={<AllEquipment />} />
+            <Route path="/equipment/:category/:slug" element={<EquipmentDetail />} />
 
             <Route path={ROUTES.industries} element={<Industries />} />
             <Route path={ROUTES.industriesConstruction} element={<Construction />} />
@@ -98,6 +102,7 @@ function App() {
             <Route path={ROUTES.about} element={<About />} />
             <Route path={ROUTES.aboutTeam} element={<OurTeam />} />
             <Route path={ROUTES.aboutContact} element={<ContactUs />} />
+            <Route path={ROUTES.contact} element={<ContactUs />} />
 
             <Route path={ROUTES.requestQuote} element={<RequestQuote />} />
           </Route>
